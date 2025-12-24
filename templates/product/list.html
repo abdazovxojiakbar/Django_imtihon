@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<h3>Products</h3>
+
+<div class="row">
+  {% for product in products %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <img src="{{ product.image.url }}" class="card-img-top">
+        <div class="card-body">
+          <h5>{{ product.title }}</h5>
+          <p>{{ product.price }} so'm</p>
+          <a href="{% url 'product_detail' product.id %}" class="btn btn-sm btn-primary">
+            View
+          </a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

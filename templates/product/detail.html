@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <img src="{{ product.image.url }}" class="img-fluid">
+  </div>
+  <div class="col-md-6">
+    <h3>{{ product.title }}</h3>
+    <p>{{ product.description }}</p>
+    <h4>{{ product.price }} so'm</h4>
+
+    {% if user.is_authenticated and user.role == 'customer' %}
+      <a href="{% url 'order' %}" class="btn btn-success btn-sm">Sotib olish</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
